@@ -7,73 +7,69 @@
   <title>Silver Palace Countdowns</title>
   <style>
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: 28px 18px;
       background: #0d0d12;
       color: #f5f3ef;
       font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    main { width: min(520px, 100%); }
-
+    main { width: min(760px, 100%); }
     h1 {
       text-align: center;
-      font-size: 1.7rem;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
       font-weight: 600;
-      margin: 0 0 28px;
+      margin: 0 0 20px;
     }
-
+    .character {
+      display: block;
+      width: min(100%, 520px);
+      max-height: 680px;
+      object-fit: contain;
+      margin: 0 auto 24px;
+      border-radius: 12px;
+    }
     section {
       padding: 20px 0;
-      border-bottom: 1px solid #34343d;
+      border-top: 1px solid #34343d;
+      text-align: center;
     }
-
-    section:last-of-type { border-bottom: 0; }
-
-    h2 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
-
+    h2 { margin: 0 0 8px; font-size: 1.08rem; font-weight: 600; }
     .countdown {
-      font-size: clamp(1.35rem, 5vw, 1.8rem);
+      font-size: clamp(1.35rem, 5vw, 1.9rem);
       font-weight: 500;
       font-variant-numeric: tabular-nums;
     }
-
-    .note {
-      color: #a7a5ae;
-      font-size: .85rem;
-      margin-top: 5px;
-    }
+    .note { color: #aaa6b3; font-size: .85rem; margin-top: 6px; }
   </style>
 </head>
-
 <body>
   <main>
     <h1>Silver Palace</h1>
 
+    <img class="character" src="./favorite-character.png"
+         alt="Silver Palace character artwork">
+
     <section>
-      <h2>Livestream:</h2>
-      <div class="countdown" id="stream">Loading…</div>
+      <h2>Pre-download (estimated):</h2>
+      <div class="countdown" id="predownload">Loading…</div>
+      <div class="note">December 11 · 2:00 PM Sydney time · estimated, not confirmed</div>
     </section>
 
     <section>
-      <h2>Release date (estimated):</h2>
+      <h2>Release date:</h2>
       <div class="countdown" id="release">Loading…</div>
-      <div class="note">2:00 PM Sydney time · estimated, not confirmed</div>
+      <div class="note">December 14 · 2:00 PM Sydney time · launch time estimated, not confirmed</div>
     </section>
   </main>
 
   <script>
+    // Sydney daylight saving time (AEDT, UTC+11) applies on these dates.
     const events = [
-      ["stream", "2026-12-05T22:00:00+11:00"],
+      ["predownload", "2026-12-11T14:00:00+11:00"],
       ["release", "2026-12-14T14:00:00+11:00"]
     ];
 
@@ -91,14 +87,14 @@
           continue;
         }
 
-        const seconds = Math.floor(diff / 1000);
-        const days = Math.floor(seconds / 86400);
-        const hours = Math.floor(seconds % 86400 / 3600);
-        const minutes = Math.floor(seconds % 3600 / 60);
-        const secs = seconds % 60;
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
 
         el.textContent =
-          `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(secs)}s`;
+          `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
       }
     }
 
